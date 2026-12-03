@@ -21,6 +21,18 @@ body {
   color-scheme: light dark !important;
 }
 
+body,
+a:any-link {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.vp-doc,
+.VPHomeHero :where(.heading, .tagline) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .dark {
   --vp-c-bg: #101010 !important;
   --vp-c-bg-alt: #181818 !important;
