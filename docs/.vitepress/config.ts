@@ -222,7 +222,7 @@ export default defineConfig({
                   closeText: '关闭',
                   backToSearchText: '返回搜索',
                   closeKeyAriaLabel: 'Esc 键',
-                  poweredByText: '搜索提供',
+                  poweredByText: '服务提供',
                 },
               },
             }
