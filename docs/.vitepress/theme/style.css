@@ -11,7 +11,7 @@
   --vp-button-brand-active-bg: var(--vp-c-brand-2) !important;
   --vp-nav-bg-color: color-mix(in srgb, var(--vp-c-bg) 80%, transparent) !important;
   --vp-nav-backdrop-filter: blur(16px) !important;
-  --vp-backdrop-bg-color: rgba(0, 0, 0, 0.5) !important;
+  --vp-backdrop-bg-color: rgba(0, 0, 0, 0.25) !important;
 
   --vp-c-bg-alt: #FAFAFA !important;
   --vp-c-text-1: #2C2D2E !important;
@@ -355,13 +355,55 @@ a:active {
   box-shadow: none !important;
 }
 
-.VPBackdrop {
-  -webkit-backdrop-filter: blur(4px) !important;
-  backdrop-filter: blur(4px) !important;
+.VPBackdrop,
+.DocSearch-Container {
+  -webkit-backdrop-filter: blur(2px) !important;
+  backdrop-filter: blur(2px) !important;
 }
 
 .DocSearch-Container {
   background: var(--vp-backdrop-bg-color) !important;
+}
+
+@media (hover: hover) and (pointer: fine) and (width > 48rem) {
+  body:has(> .DocSearch-Container),
+  body.DocSearch--active {
+    overflow: visible !important;
+    margin-inline-end: 0 !important;
+  }
+}
+
+html[data-docsearch-page-scroll] {
+  overflow: hidden;
+}
+
+html[data-docsearch-page-scroll] body {
+  min-block-size: var(--docsearch-page-height);
+}
+
+html[data-docsearch-page-scroll] #app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden auto;
+}
+
+html[data-docsearch-page-scroll] .VPLocalNav.fixed {
+  max-inline-size: calc(100% - var(--docsearch-page-gutter));
+}
+
+@media (min-width: 60rem) {
+  html[data-docsearch-page-scroll] .VPNav {
+    max-inline-size: calc(100% - var(--docsearch-page-gutter));
+  }
+}
+
+@media (min-width: 90rem) {
+  html[data-docsearch-page-scroll] .VPSidebar {
+    --docsearch-sidebar-offset: calc((100% - var(--docsearch-page-gutter) - (var(--vp-layout-max-width) - 4rem)) / 2);
+
+    width: calc(var(--docsearch-sidebar-offset) + var(--vp-sidebar-width) - 2rem);
+    padding-inline-start: max(2rem, var(--docsearch-sidebar-offset));
+  }
 }
 
 .pager-link {

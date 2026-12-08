@@ -5,6 +5,7 @@ import './noto-sans-sc.css'
 import 'virtual:uno.css'
 import { h } from 'vue'
 import Share from './components/share.vue'
+import { setupDocSearchPageScroll } from './composables/scroll'
 import '@nolebase/vitepress-plugin-enhanced-mark/client/style.css'
 
 if (typeof window !== 'undefined') {
@@ -22,6 +23,12 @@ if (typeof window !== 'undefined') {
 
 const ExtendedTheme: Theme = {
   extends: DefaultTheme,
+  enhanceApp({ router }) {
+    if (typeof window === 'undefined') return
+
+    const dispose = setupDocSearchPageScroll(router)
+    if (dispose) import.meta.hot?.dispose(dispose)
+  },
   Layout: () => {
     return h(DefaultTheme.Layout, null, {
       'nav-bar-content-after': () => h(Share),
