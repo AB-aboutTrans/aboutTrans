@@ -33,23 +33,16 @@ import { useRoute } from 'vitepress'
 import { Share, Check, X } from '@lucide/vue'
 
 const route = useRoute()
-const shareLink = ref('')
 const shareState = ref<'idle' | 'success' | 'failure'>('idle')
 const isMounted = ref(false)
 
 onMounted(() => {
   isMounted.value = true
-  updateShareLink()
 })
 
-function updateShareLink() {
-  if (typeof window === 'undefined' || !isMounted.value)
-    return
-  shareLink.value = window.location.href
+watch(() => route.path, () => {
   shareState.value = 'idle'
-}
-
-watch(() => route.path, updateShareLink, { immediate: true })
+})
 
 const { start: resetShareState } = useTimeoutFn(() => {
   if (shareState.value === 'success' || shareState.value === 'failure')
@@ -58,7 +51,10 @@ const { start: resetShareState } = useTimeoutFn(() => {
 
 async function copyShareLink() {
   try {
-    await navigator.clipboard.writeText(shareLink.value)
+    const url = new URL(window.location.href)
+    url.search = ''
+    url.hash = ''
+    await navigator.clipboard.writeText(url.href)
     shareState.value = 'success'
     resetShareState()
   } catch {
@@ -73,8 +69,8 @@ async function copyShareLink() {
     <button h-full ws-nowrap px3 text-sm font-semibold text="$vp-c-text-1" :class="[
       shareState === 'success' ? '!text-green-400' : '',
       shareState === 'failure' ? '!text-red-500' : '',
-      shareLink ? 'hover:sm:text-$vp-c-brand' : '!cursor-wait',
-    ]" :disabled="(!isMounted || !shareLink || shareState !== 'idle')" @click="copyShareLink()">
+      isMounted ? 'hover:sm:text-$vp-c-brand' : '!cursor-wait',
+    ]" :disabled="(!isMounted || shareState !== 'idle')" @click="copyShareLink()">
       <Transition mode="out-in" enter-active-class="share-btn-enter-active"
         leave-active-class="share-btn-leave-active"
         enter-from-class="transform translate-y-30px opacity-0" leave-to-class="transform translate-y--30px opacity-0"
