@@ -167,8 +167,8 @@ export default defineConfig({
           root: {
             translations: {
               button: {
-                buttonText: '搜索内容',
-                buttonAriaLabel: '搜索内容',
+                buttonText: '搜索',
+                buttonAriaLabel: '搜索',
               },
               modal: {
                 searchBox: {
@@ -181,7 +181,7 @@ export default defineConfig({
                   placeholderTextAskAiStreaming: '回答中...',
                   newConversationPlaceholder: '提一个问题',
                   threadDepthErrorPlaceholder: '已达到会话限制',
-                  searchInputLabel: '搜索内容',
+                  searchInputLabel: '搜索内容或向 AI 提问',
                   backToKeywordSearchButtonText: '返回搜索',
                   backToKeywordSearchButtonAriaLabel: '返回搜索',
                 },
