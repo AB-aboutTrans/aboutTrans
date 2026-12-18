@@ -23,10 +23,10 @@ if (typeof window !== 'undefined') {
 
 const ExtendedTheme: Theme = {
   extends: DefaultTheme,
-  enhanceApp({ router }) {
+  enhanceApp() {
     if (typeof window === 'undefined') return
 
-    const dispose = setupDocSearchPageScroll(router)
+    const dispose = setupDocSearchPageScroll()
     if (dispose) import.meta.hot?.dispose(dispose)
   },
   Layout: () => {

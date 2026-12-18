@@ -1,6 +1,4 @@
-import type { Router } from 'vitepress'
-
-export function setupDocSearchPageScroll(router: Router) {
+export function setupDocSearchPageScroll() {
   const root = document.documentElement
   const app = document.getElementById('app')
   if (!app) return
@@ -47,40 +45,21 @@ export function setupDocSearchPageScroll(router: Router) {
     backdrop.addEventListener('mousedown', preventScrollbarDismiss, true)
   }
 
-  async function closeBeforeNavigation() {
-    const close = backdrop?.querySelector<HTMLButtonElement>('button.DocSearch-Close')
-    if (close) {
-      close.click()
-      await Promise.resolve()
-    }
+  function closeOnHistoryNavigation() {
+    backdrop?.querySelector<HTMLButtonElement>('button.DocSearch-Close')?.click()
     restoreWindowScroll()
   }
 
   const observer = new MutationObserver(syncScrollContainer)
   observer.observe(document.body, { childList: true })
   desktop.addEventListener('change', syncScrollContainer)
+  window.addEventListener('popstate', closeOnHistoryNavigation, true)
   syncScrollContainer()
-
-  const beforeRouteChange = router.onBeforeRouteChange
-  const beforePageLoad = router.onBeforePageLoad
-  const restoreBeforeRouteChange: Router['onBeforeRouteChange'] = async (to) => {
-    const result = await beforeRouteChange?.(to)
-    if (result !== false) await closeBeforeNavigation()
-    return result
-  }
-  const restoreBeforePageLoad: Router['onBeforePageLoad'] = async (to) => {
-    const result = await beforePageLoad?.(to)
-    if (result !== false) await closeBeforeNavigation()
-    return result
-  }
-  router.onBeforeRouteChange = restoreBeforeRouteChange
-  router.onBeforePageLoad = restoreBeforePageLoad
 
   return () => {
     observer.disconnect()
     desktop.removeEventListener('change', syncScrollContainer)
+    window.removeEventListener('popstate', closeOnHistoryNavigation, true)
     restoreWindowScroll()
-    if (router.onBeforeRouteChange === restoreBeforeRouteChange) router.onBeforeRouteChange = beforeRouteChange
-    if (router.onBeforePageLoad === restoreBeforePageLoad) router.onBeforePageLoad = beforePageLoad
   }
 }
